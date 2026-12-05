@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unrestricted Grammar (Type-0) — Formal Language & Automata Theory</title>
+<meta name="description" content="Unrestricted Grammar: definisi, hierarki Chomsky, aturan produksi, Turing Machine, lab interaktif, video, dan kuis.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body><i id="bar"></i>
+<header><a class="logo" href="#home">Σ TYPE‑0</a>
+<nav><a href="#home">Home</a><a href="#overview">Overview</a><a href="#chomsky" data-k="n0">Hierarki Chomsky</a><a href="#rules">Production Rules</a><a href="#turing">Turing Machine</a><a href="#video">Video</a><a href="#about">About</a><a href="#quiz">Quiz</a></nav>
+<div class="tools"><button id="sb" aria-label="Search">⌕</button><button id="tb" aria-label="Theme">◐</button><select id="lang" aria-label="Language"><option value="id">ID</option><option value="en">EN</option></select></div></header>
+<main>
+<section id="home" class="band hero"><div class="wrap grid2">
+<div><p class="hud" data-k="h0">Teori Bahasa Formal &amp; Automata</p><h1>Unrestricted<br><em>Grammar.</em><br>Type‑0.</h1>
+<p class="lede" data-k="h1">Tata bahasa paling umum dalam hierarki Chomsky. Aturan produksinya hampir tanpa batasan, sehingga setara kuat dengan Turing Machine.</p>
+<p class="cta"><a class="btn" href="#overview" data-k="h2">Mulai belajar</a><a class="lnk" href="#rules" data-k="h3">Coba lab interaktif</a></p></div>
+<div id="video" class="vid br"><div id="vbox"></div></div></div>
+<div class="wrap hudbar"><div><b>Type‑0</b></div><div><b class="mono">α → β</b></div><div><b>Turing Machine</b></div><div><b>Recursively enumerable</b></div></div></section>
+
+<section id="overview" class="band alt"><div class="wrap grid2">
+<div><p class="hud">Overview</p><h2 data-k="o0">Apa itu Unrestricted Grammar?</h2>
+<p data-k="o1">Unrestricted grammar (Type‑0, atau phrase‑structure grammar) menghasilkan string lewat aturan produksi tanpa batasan bentuk. Dibanding Type 1, 2, dan 3, sisi kiri dan kanan aturannya boleh berupa urutan simbol apa pun. Satu‑satunya syarat: sisi kiri tidak kosong dan memuat minimal satu nonterminal.</p>
+<p class="mono eq">G = (N, Σ, P, S)</p>
+<ul data-k="o2"><li><code>N</code> nonterminal (bisa diganti), <code>Σ</code> terminal (muncul di string akhir)</li><li><code>P</code> aturan <code>α → β</code> dengan <code>α ∈ V*NV*</code>, <code>β ∈ V*</code>; <code>S ∈ N</code> simbol awal</li><li>β boleh lebih pendek dari α, bahkan ε, sehingga string bisa mengecil</li></ul>
+<p data-k="o3">Bahasa yang dihasilkan disebut <b>recursively enumerable</b> dan sama kuatnya dengan Turing Machine.</p></div>
+<div class="panel br"><p class="hud" data-k="o4">Derivasi aⁿbⁿcⁿ (n = 2), langkah demi langkah</p><div class="step"><div class="out mono"></div><p class="rule mono"></p><p class="ctl"><button class="btn sm" data-act="prev" data-k="b0">Mundur</button><button class="btn sm" data-act="next" data-k="b1">Maju</button><button class="btn sm ghost" data-act="reset" data-k="b2">Ulang</button></p></div></div></div></section>
+
+<section id="chomsky" class="band"><div class="wrap">
+<p class="hud" data-k="n0">Hierarki Chomsky</p><h2 data-k="c0">Beda Type‑0 dengan tiga grammar lainnya</h2>
+<p data-k="c1">Chomsky membagi grammar menjadi empat tipe menurut bentuk aturannya. Makin kecil nomor tipe, makin longgar aturannya dan makin kuat bahasanya.</p>
+<div class="scroll"><table><tr><th>Type</th><th>Grammar</th><th>Rule form</th><th>Machine</th><th>Language</th></tr>
+<tr><td>3</td><td>Regular</td><td class="mono">A → aB | a</td><td>Finite Automaton</td><td>Regular</td></tr>
+<tr><td>2</td><td>Context‑free</td><td class="mono">A → γ</td><td>Pushdown Automaton</td><td>Context‑free</td></tr>
+<tr><td>1</td><td>Context‑sensitive</td><td class="mono">αAβ → αγβ, γ ≠ ε</td><td>Linear Bounded Automaton</td><td>Context‑sensitive</td></tr>
+<tr class="hl"><td>0</td><td>Unrestricted</td><td class="mono">α → β</td><td>Turing Machine</td><td>Recursively enumerable</td></tr></table></div>
+<div class="grid2 top"><ul data-k="c2"><li><b>Type 3:</b> sisi kanan satu terminal diikuti paling banyak satu nonterminal.</li><li><b>Type 2:</b> sisi kiri tepat satu nonterminal, sisi kanan bebas.</li><li><b>Type 1:</b> sisi kanan tidak boleh lebih pendek dari sisi kiri.</li><li><b>Type 0:</b> tanpa batas panjang; boleh menghapus simbol (<code>AB → ε</code>).</li></ul>
+<div class="nest"><div><span>Type 0 · TM</span><div><span>Type 1 · LBA</span><div><span>Type 2 · PDA</span><div><span>Type 3 · FA</span></div></div></div></div></div></div></div></section>
+
+<section id="rules" class="band alt"><div class="wrap">
+<p class="hud">Production Rules</p><h2 data-k="r0">Cara kerja aturan produksi</h2>
+<p data-k="r1">Aturan <code>α → β</code> berarti: jika substring <code>α</code> ada di mana saja dalam string, boleh diganti <code>β</code>. Satu penggantian disebut satu langkah derivasi (<code>⇒</code>).</p>
+<ol data-k="r2"><li>Mulai dari simbol awal <code>S</code>.</li><li>Cari substring yang cocok dengan sisi kiri sebuah aturan, ganti dengan sisi kanannya.</li><li>Ulangi sampai hanya terminal tersisa. String itu anggota bahasa.</li></ol>
+<div class="grid2 top"><div class="panel br"><p class="hud" data-k="r3">Rewrite Lab: terapkan aturan sendiri</p>
+<textarea id="rl" rows="6" spellcheck="false">S → aSBC | aBC
+CB → BC
+aB → ab
+bB → bb
+bC → bc
+cC → cc</textarea><p class="note" data-k="r4">Huruf besar = nonterminal, huruf kecil = terminal, ε = kosong, | = alternatif. Mulai dari S.</p>
+<div id="rf" class="out mono"></div><div id="ra" class="chips"></div><p id="rm" class="rule"></p>
+<p class="ctl"><button class="btn sm" id="ru" data-k="b0">Mundur</button><button class="btn sm ghost" id="rr0" data-k="b2">Ulang</button></p>
+<hr><p class="hud" data-k="r7">Uji keanggotaan: bisakah string ini diturunkan dari S?</p>
+<p class="ctl"><input id="rw" value="aabbcc"><button class="btn sm" id="rt" data-k="r8">Uji</button></p><p id="rres" class="rule"></p></div>
+<div class="panel br"><p class="hud" data-k="r9">Klasifikasi aturan: Type Chomsky berapa?</p>
+<input id="ci" class="wide" value="AB → ε" spellcheck="false"><p class="note" data-k="r10">Tulis satu aturan (boleh pakai |). Hasilnya adalah tipe paling ketat yang dipenuhi semua alternatif. Coba: <code>S → aS | b</code>, <code>aB → ab</code>, <code>A → aAb</code>.</p><p id="co" class="out"></p></div></div></div></section>
+
+<section id="turing" class="band"><div class="wrap">
+<p class="hud">Turing Machine</p><h2 data-k="t0">Mesin yang mengenali bahasa Type‑0</h2>
+<p data-k="t1">Ada: Turing Machine (TM), yaitu pita tak hingga, kepala baca/tulis, dan sejumlah keadaan. Transisi <code>δ(q, a) = (p, b, L/R)</code> membaca simbol, menulis simbol, lalu bergerak.</p>
+<div class="grid2 top"><div><ul data-k="t2"><li><b>Grammar → TM:</b> TM menaruh derivasi di pita, memilih aturan <code>α → β</code> dan posisi, lalu mengganti substring. Jika hasilnya sama dengan input <code>w</code>, input diterima.</li><li><b>TM → grammar:</b> grammar membuat string acak beserta kode konfigurasi, mensimulasikan TM, dan menghapus penanda bila TM mencapai accept.</li></ul>
+<p data-k="t3">TM pasti berhenti untuk <code>w ∈ L</code>, tetapi bisa berjalan selamanya untuk <code>w ∉ L</code>. Karena itu Type‑0 disebut <b>semi‑decidable</b>.</p></div>
+<div class="panel br" id="tm"><p class="hud" data-k="t4">Simulator TM: aⁿbⁿ (n ≥ 1)</p>
+<p class="ctl"><input value="aabb" maxlength="14"><button class="btn sm" data-act="step" data-k="t5">Langkah</button><button class="btn sm" data-act="run" data-k="t6">Jalankan</button><button class="btn sm ghost" data-act="reset" data-k="b2">Ulang</button></p>
+<div class="tape mono"></div><p class="st mono"></p><p class="note" data-k="t8">Strategi: tandai a dengan X, cari b pertama dan tandai Y, ulangi. Jika semua sudah ditandai, mesin menerima.</p></div></div></div></section>
+
+<section id="about" class="band alt"><div class="wrap"><p class="hud">About</p><h2 data-k="a0">Tentang penulis</h2>
+<div class="panel br prof"><div class="ph-img"><span>MK</span><img src="assets/foto.jpg" alt="Foto profil" onerror="this.remove()"></div>
+<dl><dt>Full Name</dt><dd>Muh Khairaan Khaalish S</dd><dt>Student ID (NIM)</dt><dd>D121251041</dd><dt>Class</dt><dd>Class B</dd><dt>Study Program</dt><dd>Informatics Engineering</dd><dt>University</dt><dd>Universitas Hasanuddin</dd><dt>Course</dt><dd>Formal Language and Automata Theory</dd><dt>Project</dt><dd>Unrestricted Grammar</dd></dl></div></div></section>
+
+<section id="quiz" class="band"><div class="wrap"><p class="hud">Quiz</p><h2 data-k="z0">Uji pemahamanmu</h2><div class="panel br" id="qz"></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Muh Khairaan Khaalish S · D121251041 · Universitas Hasanuddin</div></footer>
+<dialog id="sd"><input id="si" autocomplete="off" aria-label="Search"><div id="sl"></div></dialog>
+<script src="script.js"></script></body></html>
